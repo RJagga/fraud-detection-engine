@@ -1,0 +1,21 @@
+server:
+  port: 8003
+
+rules:
+  high-amount: 10000
+  small-amount: 5
+  never-downgrade-above: 0.995
+
+spring:
+  application:
+    name: decision-service
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: decision-service-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: manual
